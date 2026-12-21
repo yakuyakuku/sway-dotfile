@@ -1,0 +1,503 @@
+/* Override GTK3/Adwaita core selection colors so ExoIconView & rubberband are Endfield Yellow! */
+@define-color theme_selected_bg_color #F6E200;
+@define-color theme_selected_fg_color #090A0C;
+@define-color theme_unfocused_selected_bg_color #6E6610;
+@define-color theme_unfocused_selected_fg_color #EEF0F4;
+@define-color accent_bg_color #F6E200;
+@define-color accent_fg_color #090A0C;
+@define-color accent_color #F6E200;
+
+/* ============================================================================
+ * Arknights: Endfield — Tactical Monochrome + Yellow (#F6E200) Thunar Theme
+ * ============================================================================ */
+
+@define-color ef_bg           #090A0C;
+@define-color ef_surface      #0D0F13;
+@define-color ef_panel        #11141A;
+@define-color ef_border       #262B35;
+@define-color ef_border_hi    #3E4554;
+@define-color ef_fg           #EEF0F4;
+@define-color ef_muted        #7C8394;
+@define-color ef_yellow       #F6E200;
+@define-color ef_yellow_hi    #FFE933;
+@define-color ef_yellow_dim   #1E1D0E;
+@define-color ef_danger       #FF3B5C;
+
+/* Global sharp Endfield tactical geometry for Thunar */
+.thunar,
+.thunar * {
+    border-radius: 0px;
+    outline-color: @ef_yellow;
+}
+
+.thunar {
+    background-color: @ef_bg;
+    color: @ef_fg;
+}
+
+/* Menubar */
+.thunar menubar {
+    background-color: @ef_bg;
+    color: @ef_muted;
+    border-bottom: 1px dashed @ef_border;
+    padding: 2px 6px;
+}
+
+.thunar menubar > menuitem {
+    padding: 4px 10px;
+    color: @ef_muted;
+}
+
+.thunar menubar > menuitem:hover {
+    background-color: @ef_yellow;
+    color: @ef_bg;
+    font-weight: bold;
+}
+
+/* Location / Navigation Toolbar */
+.thunar toolbar,
+.thunar #location-toolbar {
+    background-color: @ef_surface;
+    border-bottom: 1px dashed @ef_border;
+    padding: 5px 8px;
+}
+
+.thunar toolbar button {
+    background-image: none;
+    background-color: @ef_bg;
+    color: @ef_fg;
+    border: 1px solid @ef_border;
+    padding: 4px 8px;
+    margin: 0 2px;
+    box-shadow: none;
+}
+
+.thunar toolbar button:hover {
+    background-color: @ef_yellow_dim;
+    border-color: @ef_yellow;
+    color: @ef_yellow;
+}
+
+.thunar toolbar button:active,
+.thunar toolbar button:checked {
+    background-color: @ef_yellow;
+    border-color: @ef_yellow;
+    color: @ef_bg;
+    font-weight: bold;
+}
+
+/* Pathbar / Breadcrumbs */
+.thunar .path-bar-button {
+    background-image: none;
+    background-color: @ef_bg;
+    color: @ef_muted;
+    border: 1px solid @ef_border;
+    padding: 4px 12px;
+    margin: 0 2px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+}
+
+.thunar .path-bar-button:hover {
+    background-color: @ef_yellow_dim;
+    border-color: @ef_yellow;
+    color: @ef_yellow;
+}
+
+.thunar .path-bar-button:checked,
+.thunar .path-bar-button.current {
+    background-color: @ef_yellow;
+    border-color: @ef_yellow;
+    color: @ef_bg;
+    font-weight: bold;
+}
+
+/* Location Entry / Search Input */
+.thunar entry {
+    background-color: @ef_bg;
+    color: @ef_fg;
+    border: 1px solid @ef_border;
+    padding: 5px 10px;
+    caret-color: @ef_yellow;
+    font-family: "JetBrains Mono", monospace;
+}
+
+.thunar entry:focus {
+    border-color: @ef_yellow;
+    box-shadow: inset 3px 0 0 @ef_yellow;
+}
+
+.thunar entry selection {
+    background-color: @ef_yellow;
+    color: @ef_bg;
+}
+
+/* Left Sidebar (Places / Devices) */
+.thunar .sidebar,
+.thunar .shortcuts-pane,
+.thunar .shortcuts-pane .view,
+.thunar .sidebar .view {
+    background-color: @ef_surface;
+    color: @ef_fg;
+    border-right: 1px dashed @ef_border;
+    padding: 4px 0;
+}
+
+.thunar .shortcuts-pane .view:hover,
+.thunar .sidebar .view:hover {
+    background-color: #14171F;
+    color: @ef_fg;
+}
+
+.thunar .shortcuts-pane .view:selected,
+.thunar .sidebar .view:selected,
+.thunar .sidebar row:selected {
+    background-color: @ef_yellow_dim;
+    color: @ef_yellow;
+    border-left: 3px solid @ef_yellow;
+    font-weight: bold;
+}
+
+/* Main File Canvas (Icon View & Detailed List View) */
+.thunar .standard-view,
+.thunar .standard-view .view,
+.thunar treeview.view,
+.thunar iconview.view {
+    background-color: @ef_bg;
+    color: @ef_fg;
+}
+
+.thunar treeview.view:hover,
+.thunar iconview.view:hover {
+    background-color: #13161D;
+}
+
+/* Selected Files & Folders — Signature Inverted Endfield Yellow */
+.thunar .standard-view .view:selected,
+.thunar .standard-view .view:selected:focus,
+.thunar treeview.view:selected,
+.thunar iconview.view:selected {
+    background-color: @ef_yellow;
+    color: @ef_bg;
+    font-weight: bold;
+}
+
+/* Treeview Column Headers (Name, Size, Type, Date) */
+.thunar treeview header button {
+    background-image: none;
+    background-color: @ef_surface;
+    color: @ef_muted;
+    border: none;
+    border-bottom: 1px dashed @ef_border;
+    border-right: 1px solid @ef_border;
+    padding: 5px 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.thunar treeview header button:hover {
+    color: @ef_yellow;
+    background-color: @ef_yellow_dim;
+}
+
+/* Rubberband Drag-Select Box */
+.thunar rubberband,
+.thunar .rubberband {
+    background-color: rgba(246, 226, 0, 0.14);
+    border: 1px dashed @ef_yellow;
+}
+
+/* Notebook Tabs (when multiple Thunar tabs are open) */
+.thunar notebook header {
+    background-color: @ef_bg;
+    border-bottom: 1px dashed @ef_border;
+}
+
+.thunar notebook tab {
+    background-color: @ef_surface;
+    color: @ef_muted;
+    border: 1px solid @ef_border;
+    border-bottom: none;
+    padding: 5px 14px;
+    margin-right: 2px;
+}
+
+.thunar notebook tab:checked {
+    background-color: @ef_yellow_dim;
+    color: @ef_yellow;
+    border-top: 2px solid @ef_yellow;
+    font-weight: bold;
+}
+
+/* Bottom Statusbar */
+.thunar statusbar {
+    background-color: @ef_surface;
+    color: @ef_muted;
+    border-top: 1px dashed @ef_border;
+    padding: 3px 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+}
+
+/* Paned Separator */
+.thunar paned > separator {
+    background-color: @ef_border;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+/* Context Menus & Dropdowns */
+menu,
+.context-menu {
+    background-color: @ef_surface;
+    color: @ef_fg;
+    border: 1px solid @ef_border_hi;
+    padding: 4px 0;
+}
+
+menu menuitem,
+.context-menu menuitem {
+    padding: 5px 14px;
+}
+
+menu menuitem:hover,
+.context-menu menuitem:hover {
+    background-color: @ef_yellow;
+    color: @ef_bg;
+    font-weight: bold;
+}
+
+menu separator {
+    background-color: @ef_border;
+    margin: 4px 8px;
+}
+
+/* Slim Tactical Scrollbars */
+.thunar scrollbar {
+    background-color: @ef_bg;
+    border: none;
+}
+
+.thunar scrollbar slider {
+    background-color: #2E3340;
+    min-width: 6px;
+    min-height: 6px;
+    margin: 1px;
+}
+
+.thunar scrollbar slider:hover,
+.thunar scrollbar slider:active {
+    background-color: @ef_yellow;
+}
+
+/* Tooltips */
+tooltip,
+tooltip.background {
+    background-color: @ef_surface;
+    color: @ef_fg;
+    border: 1px solid @ef_yellow;
+    border-radius: 0px;
+}
+
+/* Translucent Endfield Yellow mouse-drag rubberband (ExoIconView & GtkIconView) */
+rubberband,
+.rubberband,
+.view.rubberband,
+treeview.view rubberband,
+iconview.view rubberband,
+.thunar .standard-view rubberband,
+.thunar .standard-view .rubberband {
+    background-color: rgba(246, 226, 0, 0.22);
+    border: 1px dashed #F6E200;
+}
+
+/* ============================================================================
+ * Arknights: Endfield — System Open/Save File Chooser (xdg-desktop-portal-gtk)
+ * Mirrors Thunar theme across browsers, Qt, Electron, GTK, and Flatpak apps
+ * ============================================================================ */
+
+filechooser,
+filechooser *,
+window.dialog,
+window.dialog * {
+    border-radius: 0px;
+    outline-color: @ef_yellow;
+}
+
+window.dialog,
+filechooser {
+    background-color: @ef_bg;
+    color: @ef_fg;
+}
+
+window.dialog headerbar {
+    background-image: none;
+    background-color: @ef_surface;
+    color: @ef_fg;
+    border-bottom: 1px dashed @ef_border;
+    box-shadow: none;
+}
+
+window.dialog headerbar button,
+filechooser button {
+    background-image: none;
+    background-color: @ef_bg;
+    color: @ef_fg;
+    border: 1px solid @ef_border;
+    box-shadow: none;
+}
+
+window.dialog headerbar button:hover,
+filechooser button:hover {
+    background-color: @ef_yellow_dim;
+    border-color: @ef_yellow;
+    color: @ef_yellow;
+}
+
+window.dialog headerbar button.suggested-action,
+filechooser button.suggested-action {
+    background-image: none;
+    background-color: @ef_yellow;
+    border-color: @ef_yellow;
+    color: @ef_bg;
+    font-weight: bold;
+}
+
+window.dialog headerbar button.suggested-action:hover,
+filechooser button.suggested-action:hover {
+    background-color: @ef_yellow_hi;
+    border-color: @ef_yellow_hi;
+    color: @ef_bg;
+}
+
+/* File Chooser Pathbar */
+filechooser .path-bar button {
+    background-image: none;
+    background-color: @ef_bg;
+    color: @ef_muted;
+    border: 1px solid @ef_border;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+}
+
+filechooser .path-bar button:hover {
+    background-color: @ef_yellow_dim;
+    border-color: @ef_yellow;
+    color: @ef_yellow;
+}
+
+filechooser .path-bar button:checked {
+    background-color: @ef_yellow;
+    border-color: @ef_yellow;
+    color: @ef_bg;
+    font-weight: bold;
+}
+
+/* File Chooser Sidebar (Places / Bookmarks shared with Thunar) */
+filechooser placessidebar,
+filechooser placessidebar list {
+    background-color: @ef_surface;
+    color: @ef_fg;
+    border-right: 1px dashed @ef_border;
+}
+
+filechooser placessidebar row:hover {
+    background-color: #14171F;
+    color: @ef_fg;
+}
+
+filechooser placessidebar row:selected,
+filechooser placessidebar row:selected:focus {
+    background-color: @ef_yellow_dim;
+    color: @ef_yellow;
+    border-left: 3px solid @ef_yellow;
+    font-weight: bold;
+}
+
+/* File Chooser File List */
+filechooser treeview.view,
+filechooser placesview list {
+    background-color: @ef_bg;
+    color: @ef_fg;
+}
+
+filechooser treeview.view:hover {
+    background-color: #13161D;
+}
+
+filechooser treeview.view:selected,
+filechooser treeview.view:selected:focus {
+    background-color: @ef_yellow;
+    color: @ef_bg;
+    font-weight: bold;
+}
+
+filechooser treeview header button {
+    background-image: none;
+    background-color: @ef_surface;
+    color: @ef_muted;
+    border: none;
+    border-bottom: 1px dashed @ef_border;
+    border-right: 1px solid @ef_border;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+filechooser treeview header button:hover {
+    color: @ef_yellow;
+    background-color: @ef_yellow_dim;
+}
+
+/* File Chooser Filename / Location Entry */
+filechooser entry,
+window.dialog entry {
+    background-color: @ef_bg;
+    color: @ef_fg;
+    border: 1px solid @ef_border;
+    caret-color: @ef_yellow;
+    font-family: "JetBrains Mono", monospace;
+}
+
+filechooser entry:focus,
+window.dialog entry:focus {
+    border-color: @ef_yellow;
+    box-shadow: inset 3px 0 0 @ef_yellow;
+}
+
+filechooser entry selection,
+window.dialog entry selection {
+    background-color: @ef_yellow;
+    color: @ef_bg;
+}
+
+/* File Chooser Actionbar, Paned Separator & Scrollbars */
+filechooser actionbar,
+filechooser #pathbarbox {
+    background-color: @ef_surface;
+    border-color: @ef_border;
+}
+
+filechooser paned > separator {
+    background-color: @ef_border;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+filechooser scrollbar {
+    background-color: @ef_bg;
+    border: none;
+}
+
+filechooser scrollbar slider {
+    background-color: #2E3340;
+    min-width: 6px;
+    min-height: 6px;
+    margin: 1px;
+}
+
+filechooser scrollbar slider:hover,
+filechooser scrollbar slider:active {
+    background-color: @ef_yellow;
+}

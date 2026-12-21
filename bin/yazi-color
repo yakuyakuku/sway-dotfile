@@ -1,0 +1,64 @@
+#!/usr/bin/env lua
+-- One-command Yazi theme/color switcher (single source of truth via palette.yazi)
+
+local HOME = os.getenv("HOME") or ""
+local P = dofile(HOME .. "/.config/yazi/plugins/palette.yazi/main.lua")
+
+local RST = "\27[0m"
+local BOLD = "\27[1m"
+
+local function swatch(hex)
+	return P.ansi_fg(hex, false) .. "████" .. RST
+end
+
+local function show_list()
+	local cur = P.reload()
+	print(string.format(
+		"%sCurrent:%s %s  %s (%s)\n",
+		BOLD, RST, swatch(cur.accent), cur.preset, cur.accent
+	))
+	print(BOLD .. "Presets:" .. RST)
+	for _, pr in ipairs(P.PRESETS) do
+		local mark = (pr.id == cur.preset) and (P.ansi_fg(pr.accent, true) .. "●" .. RST) or " "
+		print(string.format(
+			"  %s %s  %-10s  %-18s  %s  %s",
+			mark, swatch(pr.accent), pr.id, pr.name, pr.accent, pr.desc
+		))
+	end
+	print("\nUsage:")
+	print("  yazi-color <preset>     # e.g. yazi-color cyan")
+	print("  yazi-color \"#rrggbb\"    # any custom hex color")
+	print("  yazi-color --apply      # regenerate theme.toml after editing ~/.config/yazi/colors.conf")
+	print("  yazi-color --list       # show all presets & current color")
+	print("  (Or just press 'T' inside Yazi for the live Theme Picker!)")
+end
+
+local arg1 = arg[1]
+if not arg1 or arg1 == "-h" or arg1 == "--help" or arg1 == "-l" or arg1 == "--list" then
+	show_list()
+	os.exit(0)
+end
+
+if arg1 == "--apply" or arg1 == "apply" then
+	local p = P.reload()
+	local ok, err = P.write_theme_toml(p)
+	if not ok then
+		io.stderr:write("Error: " .. tostring(err) .. "\n")
+		os.exit(1)
+	end
+	print(string.format(
+		"%s Applied ~/.config/yazi/colors.conf (%s / %s) -> theme.toml",
+		swatch(p.accent), p.preset, p.accent
+	))
+	os.exit(0)
+end
+
+local p, label = P.apply(arg1)
+if not p then
+	io.stderr:write("Error: " .. tostring(label) .. "\n")
+	io.stderr:write("Run `yazi-color --list` to see valid presets, or pass a #rrggbb hex.\n")
+	os.exit(1)
+end
+
+print(string.format("%s Yazi theme set to %s", swatch(p.accent), label))
+print("  Updated ~/.config/yazi/colors.conf & ~/.config/yazi/theme.toml")

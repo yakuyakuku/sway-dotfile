@@ -1,0 +1,11 @@
+# Rust build artifacts & compiled binary
+config/waybar/waybar-tools/target/
+config/waybar/scripts/waybar-tools
+
+# Runtime state & caches
+**/__pycache__/
+*.pyc
+*.bak
+*_store.json
+lid_action.json
+.DS_Store

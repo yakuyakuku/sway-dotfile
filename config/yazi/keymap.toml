@@ -1,0 +1,21 @@
+[mgr]
+prepend_keymap = [
+	{ on = "/",     run = "plugin spotlight",          desc = "Spotlight command palette" },
+	{ on = ",",     run = "plugin sort-menu",          desc = "Open Endfield sort picker" },
+	{ on = "T",     run = "plugin theme-picker",       desc = "Open Yazi color & theme picker" },
+	{ on = "f",     run = "plugin smart-filter",       desc = "Filter files with regex guide" },
+	{ on = "<C-p>", run = "plugin global-search all",  desc = "Global indexed search across entire PC (plocate)" },
+	{ on = "<C-g>", run = "plugin global-search dirs", desc = "Global folder jump across ~ (live fd)" },
+	{ on = "M",     run = "plugin mount",              desc = "Mount / unmount drives & USB partitions" },
+	{ on = "P",     run = "plugin pins",               desc = "Pin / unpin current folder in sidebar" },
+	{ on = [ "g", "u" ], run = "cd /run/media/__USER__", desc = "Go to USB / mounted drives" },
+	{ on = "<C-f>", run = "find --smart",              desc = "Find next file in folder" },
+	{ on = "u",     run = "plugin restore",            desc = "Restore last trashed file" },
+	{ on = "U",     run = "plugin restore -- --interactive", desc = "Pick trashed file to restore" },
+	{ on = "C",     run = "plugin ouch",               desc = "Compress selected files (ouch)" },
+	{ on = "R",     run = "rename --empty=stem",       desc = "Rename (clear name, keep ext)" },
+	{ on = [ "g", "t" ], run = "cd ~/.local/share/Trash/files", desc = "Go to Trash" },
+	{ on = "<A-Left>",  run = "plugin pane-focus left",  desc = "Focus left PINNED sidebar" },
+	{ on = "<A-Right>", run = "plugin pane-focus right", desc = "Focus right Preview / Metadata pane" },
+	{ on = "S",         run = 'shell "$SHELL" --block',  desc = "Open shell in current folder" },
+]

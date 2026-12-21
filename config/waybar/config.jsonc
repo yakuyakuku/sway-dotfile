@@ -1,0 +1,250 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 2,
+
+    // Module Order
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode",
+        "sway/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "group/system",
+        "backlight",
+        "pulseaudio",
+        "pulseaudio#microphone",
+        "bluetooth",
+        "group/net",
+        "battery",
+        "custom/notifications",
+        "custom/tailscale",
+        "custom/clipboard",
+        "custom/usb",
+        "custom/tray-overflow",
+        "tray",
+        "custom/power"
+    ],
+
+    // Grouped Buttons
+    "group/system": {
+        "orientation": "inherit",
+        "modules": [
+            "cpu",
+            "memory",
+            "temperature"
+        ]
+    },
+
+    "group/net": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/netspeed",
+            "network"
+        ]
+    },
+
+    // Workspaces
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}"
+    },
+
+    "sway/mode": {
+        "format": " [ {} ] "
+    },
+
+    "sway/window": {
+        "max-length": 45,
+        "format": "{title}",
+        "separate-outputs": true
+    },
+
+    // Clock
+    "clock": {
+        "interval": 1,
+        "format": "󰥔  {:%H:%M   󰃭  %a, %d %b}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools calendar"
+    },
+
+    // Hardware
+    "cpu": {
+        "interval": 1,
+        "format": "󰘚  {usage}%",
+        "tooltip": true,
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools control-center --tab system",
+        "on-click-right": "kitty --app-id=floating-term -- btop"
+    },
+
+    "memory": {
+        "interval": 1,
+        "format": "󰍛  {percentage}%",
+        "tooltip-format": "RAM: {used:0.1f}GiB / {total:0.1f}GiB\nSwap: {swapUsed:0.1f}GiB / {swapTotal:0.1f}GiB\n\nLeft-click: System Monitor\nRight-click: btop",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools control-center --tab system",
+        "on-click-right": "kitty --app-id=floating-term -- btop"
+    },
+
+    "temperature": {
+        "critical-threshold": 80,
+        "format": "󰔏  {temperatureC}°C",
+        "tooltip": true,
+        "tooltip-format": "CPU Package: {temperatureC}°C\nLeft-click: System Monitor\nRight-click: btop",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools control-center --tab system",
+        "on-click-right": "kitty --app-id=floating-term -- btop"
+    },
+
+    // Controls
+    "backlight": {
+        "format": "{icon}  {percent}%",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "tooltip": true,
+        "tooltip-format": "Brightness: {percent}%\nLeft-click: Display & Night Light",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools display"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰖁  {volume}%",
+        "format-icons": {
+            "headphone": "󰋋",
+            "hands-free": "󰋋",
+            "headset": "󰋋",
+            "phone": "󰏲",
+            "portable": "󰏲",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools control-center --tab audio",
+        "on-click-right": "pavucontrol",
+        "tooltip": true,
+        "tooltip-format": "{desc}"
+    },
+
+    "pulseaudio#microphone": {
+        "format": "{format_source}",
+        "format-source": "󰍬  {volume}%",
+        "format-source-muted": "󰍭",
+        "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+        "on-click-right": "$HOME/.config/waybar/scripts/waybar-tools control-center --tab audio",
+        "on-click-middle": "pavucontrol -t 4",
+        "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +5%",
+        "on-scroll-down": "pactl set-source-volume @DEFAULT_SOURCE@ -5%",
+        "tooltip": true,
+        "tooltip-format": "Microphone: {source_desc}\nVolume: {source_volume}%\n\nLeft-click: Toggle Mute\nScroll: Adjust Gain\nRight-click: Sound Controls\nMiddle-click: Input Devices"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱  {device_alias}",
+        "format-connected-battery": "󰂱  {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools control-center --tab bluetooth"
+    },
+
+    "custom/netspeed": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/waybar-tools netspeed",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools control-center --tab network"
+    },
+
+    "network": {
+        "format-wifi": "{icon}  {signalStrength}%",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-ethernet": "󰈀  {ipaddr}",
+        "format-linked": "󰈀  (No IP)",
+        "format-disconnected": "󰤭  Disconnected",
+        "tooltip-format-wifi": "󰤨 {essid}\nIP: {ipaddr}\nGateway: {gwaddr}\n\nLeft-click: Quick Menu\nRight-click: Network Manager GUI\nMiddle-click: Terminal (nmtui)",
+        "tooltip-format-ethernet": "󰈀 {ifname}: {ipaddr}\n\nLeft-click: Quick Menu\nRight-click: Network Manager GUI\nMiddle-click: Terminal (nmtui)",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools control-center --tab network",
+        "on-click-right": "nm-connection-editor",
+        "on-click-middle": "kitty --app-id=floating-term -- nmtui"
+    },
+
+    "battery": {
+        "interval": 5,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-plugged": "󰚥  {capacity}%",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}\nClick for Battery Health, Mode & Wear",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools battery"
+    },
+
+    // Notifications
+    "custom/notifications": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/waybar-tools notif-client --watch",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools notif-client toggle",
+        "on-click-right": "$HOME/.config/waybar/scripts/waybar-tools notif-client dnd",
+        "on-click-middle": "$HOME/.config/waybar/scripts/waybar-tools notif-client clear",
+        "tooltip": true
+    },
+
+    // Tailscale (auto-hidden when tailscale is not installed)
+    "custom/tailscale": {
+        "format": "{}",
+        "return-type": "json",
+        "interval": 10,
+        "exec-if": "command -v tailscale",
+        "exec": "$HOME/.config/waybar/scripts/waybar-tools tailscale",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools tailscale --popup",
+        "on-click-right": "kitty --app-id=floating-term -- tailscale status"
+    },
+
+    // Clipboard
+    "custom/clipboard": {
+        "format": "󰅍",
+        "tooltip": true,
+        "tooltip-format": "Clipboard Manager\nLeft-click: Open clipboard\nRight-click: Wipe history\nShortcut: Super+V",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools control-center --tab clipboard",
+        "on-click-right": "cliphist wipe && notify-send 'Clipboard' 'Clipboard history wiped'"
+    },
+
+    // Removable USB Drives (auto-hidden when none connected)
+    "custom/usb": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/waybar-tools usb --watch",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools usb",
+        "on-click-right": "$HOME/.config/waybar/scripts/waybar-tools usb --eject-all",
+        "tooltip": true
+    },
+
+    // Tray Overflow (auto-shown with oldest icons when tray approaches center clock)
+    "custom/tray-overflow": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/waybar-tools tray-overflow --watch",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools tray-overflow",
+        "tooltip": true
+    },
+
+    // Systray
+    "tray": {
+        "icon-size": 15,
+        "spacing": 8
+    },
+
+    // Power
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": true,
+        "tooltip-format": "Left click: Open Control Center\nRight click: Power off",
+        "on-click": "$HOME/.config/waybar/scripts/waybar-tools control-center --tab system",
+        "on-click-right": "systemctl poweroff"
+    }
+}

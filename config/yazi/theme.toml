@@ -1,0 +1,168 @@
+# Auto-generated from ~/.config/yazi/colors.conf (preset: endfield, accent: #f6e200)
+# Change colors easily: press 'T' inside Yazi or run `yazi-color <preset|#hex>`
+
+[mgr]
+cwd = { fg = "#eef0f4", bold = true }
+
+find_keyword  = { fg = "#090a0c", bg = "#f6e200", bold = true }
+find_position = { fg = "#f6e200", bg = "reset", bold = true }
+
+symlink_target = { fg = "#8a92a4", italic = true }
+
+marker_copied   = { fg = "#eef0f4", bg = "#eef0f4" }
+marker_cut      = { fg = "#ff3b5c", bg = "#ff3b5c" }
+marker_marked   = { fg = "#666c7a", bg = "#666c7a" }
+marker_selected = { fg = "#f6e200", bg = "#f6e200" }
+marker_symbol   = "│"
+
+count_copied   = { fg = "#090a0c", bg = "#eef0f4", bold = true }
+count_cut      = { fg = "#ffffff", bg = "#ff3b5c", bold = true }
+count_selected = { fg = "#090a0c", bg = "#f6e200", bold = true }
+
+border_symbol = "│"
+border_style  = { fg = "#252830" }
+
+[tabs]
+active   = { fg = "#090a0c", bg = "#f6e200", bold = true }
+inactive = { fg = "#8a92a4", bg = "#14161b" }
+
+[mode]
+normal_main = { fg = "#090a0c", bg = "#f6e200", bold = true }
+normal_alt  = { fg = "#eef0f4", bg = "#14161b" }
+
+select_main = { fg = "#090a0c", bg = "#eef0f4", bold = true }
+select_alt  = { fg = "#f6e200", bg = "#14161b" }
+
+unset_main  = { fg = "#ffffff", bg = "#ff3b5c", bold = true }
+unset_alt   = { fg = "#ff3b5c", bg = "#14161b" }
+
+[indicator]
+parent  = { fg = "#eef0f4", bg = "#181b21" }
+current = { fg = "#090a0c", bg = "#f6e200", bold = true }
+preview = { underline = true }
+
+[status]
+perm_sep   = { fg = "#3d424f" }
+perm_type  = { fg = "#f6e200" }
+perm_read  = { fg = "#c8cdd8" }
+perm_write = { fg = "#e05269" }
+perm_exec  = { fg = "#eef0f4" }
+
+progress_label  = { fg = "#eef0f4", bold = true }
+progress_normal = { fg = "#f6e200", bg = "#14161b" }
+progress_error  = { fg = "#ff3b5c", bg = "#14161b" }
+
+[which]
+border          = { fg = "#2c303a" }
+cand            = { fg = "#f6e200", bold = true }
+rest            = { fg = "#666c7a" }
+desc            = { fg = "#d4d8e0" }
+separator_style = { fg = "#3d424f" }
+
+[input]
+border   = { fg = "#f6e200" }
+title    = { fg = "#f6e200", bold = true }
+value    = { fg = "#eef0f4" }
+selected = { fg = "#090a0c", bg = "#f6e200" }
+
+[confirm]
+border  = { fg = "#2c303a" }
+title   = { fg = "#f6e200", bold = true }
+btn_yes = { fg = "#090a0c", bg = "#f6e200", bold = true }
+btn_no  = { fg = "#eef0f4", bg = "#14161b" }
+
+[pick]
+border   = { fg = "#2c303a" }
+active   = { fg = "#090a0c", bg = "#f6e200", bold = true }
+inactive = { fg = "#d4d8e0" }
+
+[spot]
+border   = { fg = "#2c303a" }
+title    = { fg = "#f6e200", bold = true }
+tbl_col  = { fg = "#eef0f4" }
+tbl_cell = { fg = "#090a0c", bg = "#f6e200", bold = true }
+
+[tasks]
+border  = { fg = "#2c303a" }
+title   = { fg = "#f6e200", bold = true }
+hovered = { fg = "#090a0c", bg = "#f6e200", bold = true }
+
+[help]
+on      = { fg = "#f6e200", bold = true }
+run     = { fg = "#c8cdd8" }
+desc    = { fg = "#eef0f4" }
+hovered = { fg = "#090a0c", bg = "#f6e200", bold = true }
+footer  = { fg = "#090a0c", bg = "#f6e200" }
+
+[notify]
+title_info  = { fg = "#f6e200" }
+title_warn  = { fg = "#f6e200" }
+title_error = { fg = "#ff3b5c" }
+
+[git]
+modified  = { fg = "#f6e200" }
+added     = { fg = "#eef0f4" }
+untracked = { fg = "#666c7a" }
+ignored   = { fg = "#3d424f" }
+deleted   = { fg = "#ff3b5c", bold = true }
+updated   = { fg = "#f6e200", bold = true }
+unstaged  = { fg = "#f6e200" }
+staged    = { fg = "#eef0f4", bold = true }
+
+[filetype]
+rules = [
+	# Broken / orphan symlinks & dummy entries -> Alert Crimson
+	{ url = "*",  is = "orphan", fg = "#ff3b5c", bold = true },
+	{ url = "*",  is = "dummy",  fg = "#ff3b5c" },
+	{ url = "*/", is = "dummy",  fg = "#ff3b5c" },
+
+	# Archives -> Subtle Crimson Accent
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#e05269" },
+
+	# Hidden folders & dotfiles -> Muted Industrial Slate
+	{ url = "**/.*/", fg = "#8a92a4" },
+	{ url = "**/.*",  fg = "#666c7a" },
+
+	# Symlinks -> Cool Silver Italic
+	{ url = "*", is = "link", fg = "#c8cdd8", italic = true },
+
+	# Executables -> Pure Crisp White
+	{ url = "*", is = "exec", fg = "#ffffff" },
+
+	# Virtual FS
+	{ mime = "vfs/{absent,stale}", fg = "#525866" },
+
+	# Folders -> Clean Bold White (accent stays on the folder icon only!)
+	{ url = "*/", fg = "#ffffff", bold = true },
+
+	# Regular Files -> Refined Off-White Monochrome
+	{ url = "*", fg = "#c8cdd8" },
+]
+
+[icon]
+prepend_dirs = [
+	{ name = ".config",     text = "", fg = "#f6e200" },
+	{ name = ".git",        text = "", fg = "#8a92a4" },
+	{ name = ".github",     text = "", fg = "#8a92a4" },
+	{ name = ".npm",        text = "", fg = "#8a92a4" },
+	{ name = "Desktop",     text = "", fg = "#f6e200" },
+	{ name = "Development", text = "", fg = "#f6e200" },
+	{ name = "Documents",   text = "", fg = "#f6e200" },
+	{ name = "Downloads",   text = "", fg = "#f6e200" },
+	{ name = "Library",     text = "", fg = "#f6e200" },
+	{ name = "Movies",      text = "", fg = "#f6e200" },
+	{ name = "Music",       text = "", fg = "#f6e200" },
+	{ name = "Pictures",    text = "", fg = "#f6e200" },
+	{ name = "Projects",    text = "", fg = "#f6e200" },
+	{ name = "Public",      text = "", fg = "#f6e200" },
+	{ name = "Videos",      text = "", fg = "#f6e200" },
+]
+prepend_conds = [
+	{ if = "orphan",        text = "", fg = "#ff3b5c" },
+	{ if = "link",          text = "", fg = "#b8bdc7" },
+	{ if = "dummy",         text = "", fg = "#ff3b5c" },
+	{ if = "dir & hovered", text = "", fg = "#f6e200" },
+	{ if = "dir",           text = "", fg = "#f6e200" },
+	{ if = "exec",          text = "", fg = "#f6e200" },
+	{ if = "!dir",          text = "", fg = "#8a92a4" },
+]

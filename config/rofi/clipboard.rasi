@@ -1,0 +1,73 @@
+/**
+ * Dark theme for Rofi Clipboard and Quick Menus
+ */
+
+* {
+    font: "Noto Sans 11";
+    background: #0d0d12;
+    background-alt: #161622;
+    foreground: #cdd6f4;
+    selected: #242436;
+    active: #89b4fa;
+    border-color: #242436;
+
+    background-color: transparent;
+    text-color: var(foreground);
+}
+
+window {
+    background-color: var(background);
+    border: 1px;
+    border-color: var(border-color);
+    border-radius: 10px;
+    width: 550px;
+    padding: 14px;
+}
+
+mainbox {
+    children: [ "inputbar", "listview" ];
+    spacing: 10px;
+}
+
+inputbar {
+    children: [ "prompt", "entry" ];
+    background-color: var(background-alt);
+    border: 1px;
+    border-color: var(border-color);
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+prompt {
+    text-color: var(active);
+    margin: 0px 8px 0px 0px;
+}
+
+entry {
+    text-color: #ffffff;
+    placeholder: "Type to search...";
+    placeholder-color: #606075;
+}
+
+listview {
+    lines: 10;
+    columns: 1;
+    scrollbar: false;
+    spacing: 4px;
+}
+
+element {
+    padding: 8px 10px;
+    border-radius: 4px;
+}
+
+element selected {
+    background-color: var(selected);
+    text-color: #ffffff;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    cursor: inherit;
+}

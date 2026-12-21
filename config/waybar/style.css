@@ -1,0 +1,282 @@
+/* Minimalist Black Strip Theme for Waybar */
+
+* {
+    font-family: "Noto Sans", "Symbols Nerd Font", "Font Awesome 7 Free", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+window#waybar {
+    background-color: #000000;
+    border-bottom: 1px solid #1c1c1c;
+    color: #e6e6e6;
+}
+
+/* Tooltips */
+tooltip {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 6px 10px;
+    color: #e6e6e6;
+}
+
+tooltip label {
+    color: #e6e6e6;
+}
+
+/* -----------------------------------------------------
+ * Left Modules (Workspaces & Window)
+ * ----------------------------------------------------- */
+
+#workspaces {
+    background: transparent;
+    padding: 0;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #707070;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s ease;
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+    background-color: #141414;
+}
+
+#workspaces button.focused {
+    color: #F6E200;
+    background-color: #1A190C;
+    border-bottom: 2px solid #F6E200;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    color: #ff5555;
+    background-color: #2b1111;
+    border-bottom: 2px solid #ff5555;
+}
+
+#mode {
+    background-color: #F6E200;
+    color: #000000;
+    padding: 0 8px;
+    font-weight: bold;
+}
+
+#window {
+    color: #888888;
+    padding: 0 12px;
+    font-size: 11px;
+}
+
+/* -----------------------------------------------------
+ * Center Modules (Clock)
+ * ----------------------------------------------------- */
+
+#clock {
+    color: #ffffff;
+    padding: 0 12px;
+    font-weight: 600;
+}
+
+#clock:hover {
+    background-color: #141414;
+}
+
+/* -----------------------------------------------------
+ * Right Modules
+ * ----------------------------------------------------- */
+
+#system,
+#net,
+#backlight,
+#pulseaudio,
+#bluetooth,
+#battery,
+#custom-notifications,
+#custom-tailscale,
+#custom-clipboard,
+#custom-usb,
+#custom-tray-overflow,
+#tray,
+#custom-power {
+    padding: 0 8px;
+    color: #cccccc;
+    transition: background-color 0.15s ease;
+}
+
+#system,
+#net {
+    padding: 0 3px;
+}
+
+#cpu,
+#memory,
+#temperature,
+#custom-netspeed,
+#network {
+    padding: 0 5px;
+    color: #cccccc;
+}
+
+#bluetooth,
+#custom-tailscale,
+#custom-clipboard,
+#custom-usb {
+    padding: 0 9px;
+}
+
+#system:hover,
+#net:hover,
+#backlight:hover,
+#pulseaudio:hover,
+#bluetooth:hover,
+#battery:hover,
+#custom-notifications:hover,
+#custom-tailscale:hover,
+#custom-clipboard:hover,
+#custom-usb:hover,
+#custom-tray-overflow:hover,
+#custom-power:hover {
+    background-color: #1A190C;
+    color: #F6E200;
+}
+
+#custom-notifications.empty {
+    color: #888888;
+}
+
+#custom-notifications.has-notifs {
+    color: #e6e6e6;
+}
+
+#custom-notifications.unread {
+    color: #F6E200;
+    font-weight: 700;
+}
+
+#custom-notifications.critical {
+    color: #FF3B5C;
+    font-weight: 700;
+}
+
+#custom-notifications.dnd {
+    color: #555555;
+}
+
+#custom-notifications.dnd.has-notifs {
+    color: #fab387;
+}
+
+#custom-tailscale.connected {
+    color: #7aa2f7;
+}
+
+#custom-tailscale.disconnected {
+    color: #555555;
+}
+
+#custom-tailscale.empty {
+    padding: 0;
+    margin: 0;
+}
+
+#custom-clipboard {
+    color: #cba6f7;
+}
+
+#custom-usb.mounted {
+    color: #a6e3a1;
+}
+
+#custom-usb.unmounted {
+    color: #fab387;
+}
+
+#custom-usb.empty {
+    padding: 0;
+    margin: 0;
+}
+
+#custom-tray-overflow.has-items {
+    padding: 0 7px;
+    color: #cccccc;
+}
+
+#custom-tray-overflow.empty {
+    padding: 0;
+    margin: 0;
+}
+
+/* Status Highlights */
+#temperature.critical {
+    color: #ff5555;
+}
+
+#pulseaudio.muted {
+    color: #707070;
+}
+
+#pulseaudio.microphone.source-muted {
+    color: #ff5555;
+}
+
+#network.disconnected {
+    color: #ff5555;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #a6e3a1;
+}
+
+#battery.warning:not(.charging) {
+    color: #fab387;
+}
+
+#battery.critical:not(.charging) {
+    color: #ff5555;
+}
+
+#custom-netspeed.active {
+    color: #ffffff;
+}
+
+#custom-netspeed.disconnected {
+    color: #555555;
+}
+
+#bluetooth {
+    color: #888888;
+}
+
+#bluetooth.connected {
+    color: #ffffff;
+}
+
+#bluetooth.disabled {
+    color: #444444;
+}
+
+#tray {
+    padding: 0 6px;
+}
+
+#custom-power {
+    color: #e6e6e6;
+    padding: 0 10px;
+}
+
+#custom-power:hover {
+    background-color: #990000;
+    color: #ffffff;
+}
