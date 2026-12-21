@@ -1,8 +1,8 @@
-**Disclaimer:** this is AI-assisted code slop thrown together for my own Sway setup. I am not maintaining this as a polished distro/project — use, fork, or rip out whatever parts you want.
+**Disclaimer:** this is AI-assisted code slop i threw together for my own sway setup. not gonna maintain this like a real project, feel free to use or fork whatever you want from it.
 
 # sway-dotfile
 
-My personal Sway + Waybar + Yazi setup on Arch Linux, loosely styled after the black/monochrome + yellow (`#f6e200`) look of Arknights: Endfield. I made this purely for fun because I like that UI style — I am **not** affiliated or associated with Hypergryph, Gryphline, or Arknights: Endfield in any way.
+my personal Sway + Waybar + Yazi dots on Arch, loosely inspired by the black/monochrome + yellow (`#f6e200`) look from Arknights: Endfield. made this just for fun because i like the style, not affiliated or associated with Hypergryph, Gryphline, or Arknights: Endfield in any way.
 
 ## Screenshots
 
@@ -14,16 +14,16 @@ My personal Sway + Waybar + Yazi setup on Arch Linux, loosely styled after the b
 
 ## What's in here
 
-- **Waybar + custom Rust popups (`waybar-tools`)** — pure black top strip with `iced` + `iced_layershell` dropdowns instead of external GTK applets:
-  - **Control Center** (`Wi-Fi`, `Sound`, `BT`, `Clips`, `System` monitor + power row)
-  - **Standalone popups** for Calendar, Battery/power profiles + lid action, Display/brightness + night light (`wlsunset`), removable USB mount/eject, Notification center + toasts (`org.freedesktop.Notifications` daemon), and Tailscale (auto-hides completely if `tailscale` isn't installed)
-  - **Dynamic tray overflow** (`tray-daemon`) — acts as `org.kde.StatusNotifierWatcher` and measures your monitor width/scale (not hardcoded to 1080p); when tray icons get close to touching the center clock, the oldest ones fold into a `󰅀` dropdown and pop right back onto the bar once you close apps
-- **Yazi** — pinned sidebar + live USB/storage mounts, bottom metadata bar, dual-scroll preview + metadata (`rich-meta`), Spotlight command palette (`/`), sort picker (`,`), regex filter (`f`), global search (`Ctrl+p` / `Ctrl+g`), trash restore (`u` / `U`), and an easy theme/color switcher (`T` inside Yazi or `yazi-color` in terminal)
-- **Sway** — minimal config + drop-ins in `config.d/` (Flameshot bindings that let you screenshot open Waybar dropdowns, `cliphist` clipboard history, auto-workspace script that moves games/fullscreen apps onto an empty workspace)
-- **Screen sharing & recording** — for Discord/Vesktop, OBS, and browser window sharing on Sway, I use my patched [xdg-desktop-portal-luminous](https://github.com/yakuyakuku/xdg-desktop-portal-luminous) fork instead of `xdg-desktop-portal-wlr` (gives proper per-window capture + dark picker UI)
-- **Kitty, Rofi, Swaylock, GTK3** — matching dark monochrome + yellow configs
+- **Waybar + `waybar-tools` (Rust)** - plain black top bar with custom `iced` + `iced_layershell` popups instead of external gtk applets:
+  - Control Center with Wi-Fi, Sound, Bluetooth, Clipboard history, System monitor and power buttons
+  - Separate popups for Calendar, Battery (power profiles + lid action), Display (brightness + `wlsunset`), removable USB mount/eject, Notification center + toasts, and Tailscale (auto hides itself if you dont have tailscale installed)
+  - Auto tray overflow (`tray-daemon`) that watches your monitor width/scale and folds the oldest tray icons into a `󰅀` dropdown when the right side gets too close to the clock, then puts them back once you close apps
+- **Yazi** - pinned sidebar with live USB/storage mounts, bottom metadata bar, dual scroll preview + metadata (`rich-meta`), Spotlight palette (`/`), sort picker (`,`), regex filter (`f`), global search (`Ctrl+p` / `Ctrl+g`), trash restore (`u` / `U`), and an easy color switcher (`T` inside yazi or `yazi-color` in terminal)
+- **Sway** - base config + drop-ins in `config.d/` (flameshot binds that can actually screenshot open waybar dropdowns, `cliphist` clipboard daemon, and an auto-workspace script that moves games/fullscreen apps to an empty workspace)
+- **Screen sharing / recording** - for Discord (Vesktop), OBS, or browser screen sharing on Sway i use my patched [xdg-desktop-portal-luminous](https://github.com/yakuyakuku/xdg-desktop-portal-luminous) fork instead of `xdg-desktop-portal-wlr` so per-window capture actually works properly
+- **Kitty, Rofi, Swaylock, GTK3** - matching dark monochrome + yellow configs
 
-## Quick Install
+## Install
 
 ```sh
 git clone https://github.com/yakuyakuku/sway-dotfile.git
@@ -32,15 +32,15 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Existing configs in `~/.config/` are backed up automatically to `~/.config-backup-sway-dotfile-<timestamp>` before anything is overwritten.
+it backs up your existing `~/.config/` stuff to `~/.config-backup-sway-dotfile-<timestamp>` before overwriting anything.
 
-If you only want the Waybar + `waybar-tools` popups without touching your Sway/Yazi/Kitty configs:
+if you only want the waybar + popups without touching sway/yazi/kitty:
 
 ```sh
 ./install.sh --bar-only
 ```
 
-Or copy configs without compiling `waybar-tools` yet:
+or copy configs without building `waybar-tools` yet:
 
 ```sh
 ./install.sh --no-build
@@ -48,7 +48,7 @@ Or copy configs without compiling `waybar-tools` yet:
 
 ### Dependencies
 
-Core packages (Arch):
+Arch packages:
 ```sh
 sudo pacman -S sway waybar rust cargo kitty rofi yazi swaylock \
   flameshot grim wl-clipboard cliphist libnotify \
@@ -57,21 +57,21 @@ sudo pacman -S sway waybar rust cargo kitty rofi yazi swaylock \
   noto-fonts ttf-jetbrains-mono ttf-nerd-fonts-symbols
 ```
 
-Optional:
-- [xdg-desktop-portal-luminous](https://github.com/yakuyakuku/xdg-desktop-portal-luminous) — for per-window screen sharing / recording in Discord (Vesktop), OBS, browsers, etc. on Sway
-- `tailscale` — Waybar module hides itself automatically if not installed
-- `wlsunset` — night light toggle in the Display popup
-- `btop`, `pavucontrol`, `nm-connection-editor`, `plocate` — extra tools opened from buttons/shortcuts
-- `tuned` — power profile buttons in the Battery popup
-- `lxqt-policykit` / `polkit-gnome` — polkit auth agent
+Optional stuff:
+- [xdg-desktop-portal-luminous](https://github.com/yakuyakuku/xdg-desktop-portal-luminous) for Discord/Vesktop, OBS and browser per-window screen sharing/recording on Sway
+- `tailscale` (waybar hides the icon automatically if its not installed)
+- `wlsunset` for night light toggle in the Display popup
+- `btop`, `pavucontrol`, `nm-connection-editor`, `plocate` for extra shortcuts/buttons
+- `tuned` for power profile buttons in the Battery popup
+- `lxqt-policykit` or `polkit-gnome` for polkit prompts
 
-> Note: Sway starts Waybar through `~/.config/waybar/scripts/start-waybar` so `waybar-tools tray-daemon` grabs `org.kde.StatusNotifierWatcher` before Waybar launches. If you use `--bar-only`, point your own `swaybar_command` (or autostart) to `~/.config/waybar/scripts/start-waybar`.
+> Note: Sway starts Waybar via `~/.config/waybar/scripts/start-waybar` so `waybar-tools tray-daemon` grabs `org.kde.StatusNotifierWatcher` before Waybar launches. If you use `--bar-only`, point your `swaybar_command` to `~/.config/waybar/scripts/start-waybar`.
 
-## Changing Yazi Colors
+## Changing Yazi colors
 
-If yellow isn't your thing, all Yazi colors (including `init.lua`, `theme.toml`, and all custom plugins) read from `~/.config/yazi/colors.conf`:
+if you dont like yellow, all yazi colors (`init.lua`, `theme.toml`, and all custom plugins) read from `~/.config/yazi/colors.conf`:
 
-- **Inside Yazi:** press `T` for the live-preview Theme Picker (9 presets, or hit `c` for any custom `#rrggbb` hex).
+- **Inside Yazi:** press `T` for the live-preview Theme Picker (9 presets, or press `c` for any custom `#rrggbb` hex)
 - **From terminal:**
   ```sh
   yazi-color --list
@@ -79,7 +79,7 @@ If yellow isn't your thing, all Yazi colors (including `init.lua`, `theme.toml`,
   yazi-color "#00ffaa"   # any hex
   ```
 
-## Handy Keybinds
+## Keybinds
 
 ### Sway
 | Key | Action |
@@ -87,7 +87,7 @@ If yellow isn't your thing, all Yazi colors (including `init.lua`, `theme.toml`,
 | `Super+Return` / `Alt+Space` | Kitty terminal |
 | `Super+Space` | Rofi launcher |
 | `Super+v` | Clipboard manager (Waybar Control Center) |
-| `Print` / `Super+Shift+s` | Flameshot area screenshot (captures open Waybar dropdowns too) |
+| `Print` / `Super+Shift+s` | Flameshot area screenshot (works with open Waybar dropdowns too) |
 | `Shift+Print` | Fullscreen screenshot to clipboard |
 | `Super+q` / `Super+Shift+q` | Close window |
 | `Super+Tab` / `Super+\`` | Cycle / step workspaces |
@@ -107,6 +107,6 @@ If yellow isn't your thing, all Yazi colors (including `init.lua`, `theme.toml`,
 
 ## Credits
 
-- **Wallpaper** (`wallpaper/wallhaven_1qoegw.jpg` — Touhou Project / Eientei): art by **xiaobanjie (节鸽 / banjie)** — [Pixiv](https://www.pixiv.net/en/users/6179964) · [Wallhaven (`1qoegw`)](https://wallhaven.cc/w/1qoegw). All rights belong to the original artist.
-- **Yazi plugins bundled/referenced:** [yazi-rs/plugins](https://github.com/yazi-rs/plugins) (`full-border`, `git`, `mount`), [boydaihungst/mediainfo](https://github.com/boydaihungst/mediainfo.yazi), [boydaihungst/restore](https://github.com/boydaihungst/restore.yazi), [ndtoan96/ouch](https://github.com/ndtoan96/ouch.yazi).
-- **Visual inspiration:** Arknights: Endfield UI palette (fan-made config only, not affiliated with Hypergryph / Gryphline in any way).
+- **Wallpaper** (`wallpaper/wallhaven_1qoegw.jpg`, Touhou Project / Eientei): art by **xiaobanjie (节鸽 / banjie)** on [Pixiv](https://www.pixiv.net/en/users/6179964) / [Wallhaven (`1qoegw`)](https://wallhaven.cc/w/1qoegw). all credit goes to the original artist.
+- **Yazi plugins:** [yazi-rs/plugins](https://github.com/yazi-rs/plugins) (`full-border`, `git`, `mount`), [boydaihungst/mediainfo](https://github.com/boydaihungst/mediainfo.yazi), [boydaihungst/restore](https://github.com/boydaihungst/restore.yazi), [ndtoan96/ouch](https://github.com/ndtoan96/ouch.yazi).
+- **Style:** inspired by Arknights: Endfield UI colors, purely fan made and not affiliated with Hypergryph or Gryphline.
