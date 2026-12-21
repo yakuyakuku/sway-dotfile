@@ -34,16 +34,13 @@ chmod +x install.sh
 
 it backs up your existing `~/.config/` stuff to `~/.config-backup-sway-dotfile-<timestamp>` before overwriting anything.
 
-if you only want the waybar + popups without touching sway/yazi/kitty:
+partial installs if you dont want the full sway setup:
 
 ```sh
-./install.sh --bar-only
-```
-
-or copy configs without building `waybar-tools` yet:
-
-```sh
-./install.sh --no-build
+./install.sh --bar-only        # waybar + waybar-tools popups only
+./install.sh --yazi-only       # yazi + yazi-color only (no rust build needed)
+./install.sh --bar-and-yazi    # waybar + yazi only, skips sway/kitty/rofi
+./install.sh --no-build        # copy configs without building waybar-tools yet
 ```
 
 ### Dependencies
@@ -65,7 +62,7 @@ Optional stuff:
 - `tuned` for power profile buttons in the Battery popup
 - `lxqt-policykit` or `polkit-gnome` for polkit prompts
 
-> Note: Sway starts Waybar via `~/.config/waybar/scripts/start-waybar` so `waybar-tools tray-daemon` grabs `org.kde.StatusNotifierWatcher` before Waybar launches. If you use `--bar-only`, point your `swaybar_command` to `~/.config/waybar/scripts/start-waybar`.
+> Note: Sway starts Waybar via `~/.config/waybar/scripts/start-waybar` so `waybar-tools tray-daemon` grabs `org.kde.StatusNotifierWatcher` before Waybar launches. If you use `--bar-only` or `--bar-and-yazi`, point your `swaybar_command` to `~/.config/waybar/scripts/start-waybar`.
 
 ## Changing Yazi colors
 
@@ -110,3 +107,18 @@ if you dont like yellow, all yazi colors (`init.lua`, `theme.toml`, and all cust
 - **Wallpaper** (`wallpaper/wallhaven_1qoegw.jpg`, Touhou Project / Eientei): art by **xiaobanjie (节鸽 / banjie)** on [Pixiv](https://www.pixiv.net/en/users/6179964) / [Wallhaven (`1qoegw`)](https://wallhaven.cc/w/1qoegw). all credit goes to the original artist.
 - **Yazi plugins:** [yazi-rs/plugins](https://github.com/yazi-rs/plugins) (`full-border`, `git`, `mount`), [boydaihungst/mediainfo](https://github.com/boydaihungst/mediainfo.yazi), [boydaihungst/restore](https://github.com/boydaihungst/restore.yazi), [ndtoan96/ouch](https://github.com/ndtoan96/ouch.yazi).
 - **Style:** inspired by Arknights: Endfield UI colors, purely fan made and not affiliated with Hypergryph or Gryphline.
+
+## What was changed in Yazi
+
+stock Yazi is already great, this just adds a bunch of custom lua layout and quality-of-life stuff so it feels closer to a full desktop file manager without leaving the terminal:
+
+- **Pinned left sidebar + live USB drives** (`init.lua`, `pins.yazi`, `pins.conf`): clickable bookmarks panel on the left (`P` to pin/unpin the current folder, `Alt+Left` to navigate it with keyboard). also auto-scans removable USB drives and extra mounts via `lsblk` and `/proc/mounts` and mounts unmounted partitions on click using `udisksctl`.
+- **Always-visible bottom metadata bar** (`MetaBar` in `init.lua`): sits right above the status bar and shows a DIR/FILE/LINK badge, file type, exact byte size or folder item count, selected count, permissions, owner, created/modified timestamps, and full path (plus symlink target if its a link).
+- **Dual-scroll preview + rich metadata pane** (`rich-meta.yazi`): replaces the default file previewer for non-folders. images, video, audio cover art and PDFs show the visual preview on top with scrollable metadata underneath. text/code/JSON (`jq`), archives (`7z`), and binary files (hex dump) split into two independently scrollable halves (hover top or bottom half with mouse wheel, or press `Alt+Right` and `Tab` to switch halves on keyboard).
+- **Spotlight command palette** (`spotlight.yazi`, press `/`): `fzf` popup listing all custom and built-in Yazi actions with a live docs/tips preview box below so you dont have to memorize keybinds.
+- **Sort picker + live header badge** (`sort-menu.yazi`, press `,`): modal for switching sort mode, flipping asc/desc (`r`), and toggling dirs-first (`d`), paired with a live sort indicator in the top-right header.
+- **Regex filter with cheatsheet** (`smart-filter.yazi`, press `f`): live regex filter input with a quick pattern guide right underneath it.
+- **Global search across PC** (`global-search.yazi`): `Ctrl+p` fuzzy searches your whole machine using `plocate` with file/dir preview, `Ctrl+g` jumps to any folder under `~` using `fd`.
+- **Trash restore** (`restore.yazi` + `trash-cli`): `u` restores the last trashed file, `U` opens an interactive trash picker, `g t` jumps straight into Trash.
+- **Central color / theme system** (`palette.yazi`, `theme-picker.yazi`, `colors.conf`, `bin/yazi-color`): every custom widget, `fzf` command, ANSI escape and `theme.toml` pulls from one config file. press `T` in Yazi to live-preview 9 presets or type any custom `#hex` (it auto calculates tint, bright highlight and text contrast), or run `yazi-color` from a shell.
+- **Small extras**: custom `size_and_mtime` linemode on every row, rounded `full-border`, live `git` status indicators, `zoxide` auto-tracking, `mount` (`M`), `ouch` compression (`C`), and custom icon coloring so folders/executables stand out in your accent color while regular files stay clean monochrome.
