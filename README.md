@@ -20,6 +20,7 @@ My personal Sway + Waybar + Yazi setup on Arch Linux, loosely styled after the b
   - **Dynamic tray overflow** (`tray-daemon`) — acts as `org.kde.StatusNotifierWatcher` and measures your monitor width/scale (not hardcoded to 1080p); when tray icons get close to touching the center clock, the oldest ones fold into a `󰅀` dropdown and pop right back onto the bar once you close apps
 - **Yazi** — pinned sidebar + live USB/storage mounts, bottom metadata bar, dual-scroll preview + metadata (`rich-meta`), Spotlight command palette (`/`), sort picker (`,`), regex filter (`f`), global search (`Ctrl+p` / `Ctrl+g`), trash restore (`u` / `U`), and an easy theme/color switcher (`T` inside Yazi or `yazi-color` in terminal)
 - **Sway** — minimal config + drop-ins in `config.d/` (Flameshot bindings that let you screenshot open Waybar dropdowns, `cliphist` clipboard history, auto-workspace script that moves games/fullscreen apps onto an empty workspace)
+- **Screen sharing & recording** — for Discord/Vesktop, OBS, and browser window sharing on Sway, I use my patched [xdg-desktop-portal-luminous](https://github.com/yakuyakuku/xdg-desktop-portal-luminous) fork instead of `xdg-desktop-portal-wlr` (gives proper per-window capture + dark picker UI)
 - **Kitty, Rofi, Swaylock, GTK3** — matching dark monochrome + yellow configs
 
 ## Quick Install
@@ -57,6 +58,7 @@ sudo pacman -S sway waybar rust cargo kitty rofi yazi swaylock \
 ```
 
 Optional:
+- [xdg-desktop-portal-luminous](https://github.com/yakuyakuku/xdg-desktop-portal-luminous) — for per-window screen sharing / recording in Discord (Vesktop), OBS, browsers, etc. on Sway
 - `tailscale` — Waybar module hides itself automatically if not installed
 - `wlsunset` — night light toggle in the Display popup
 - `btop`, `pavucontrol`, `nm-connection-editor`, `plocate` — extra tools opened from buttons/shortcuts
